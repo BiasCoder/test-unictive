@@ -1,0 +1,20 @@
+create table users_aud (
+    id bigint not null,
+    rev integer not null,
+    revtype smallint,
+    username varchar(50),
+    email varchar(150),
+    password_hash varchar(255),
+    full_name varchar(150),
+    profile_picture_path varchar(255),
+    profile_picture_original_name varchar(255),
+    profile_picture_content_type varchar(100),
+    profile_picture_size bigint,
+    role varchar(20),
+    created_at timestamp,
+    updated_at timestamp,
+    created_by varchar(100),
+    updated_by varchar(100),
+    primary key (id, rev),
+    constraint fk_users_aud_rev foreign key (rev) references revinfo(rev)
+);
